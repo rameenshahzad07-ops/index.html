@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>WASF by Shumaila — Wear Your Essence</title>
+    <meta name="description" content="WASF by Shumaila — a monochrome luxury fashion house. Wear your essence." />
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; padding: 0; background: #0a0a0a; }
+      #root { min-height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React (production builds) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- In-browser JSX transform -->
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+/* ============================================================
+   WASF — "Wear Your Essence"
+   Monochrome atelier e-commerce experience.
+   ============================================================ */
+
+const LOGO_WHITE = "data:image/png;base64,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";
+const LOGO_BLACK = "data:image/png;base64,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";
+
+/* ---------------------------------------------------------------
+   Line-art atelier icons — stand in for photography, sketch style,
+   consistent single-weight stroke echoing the logo's didone serifs.
+--------------------------------------------------------------- */
+const IconTee = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M32 8 L14 22 L22 38 L32 32 L32 108 L68 108 L68 32 L78 38 L86 22 L68 8 C68 8 62 16 50 16 C38 16 32 8 32 8 Z" />
+  </svg>
+);
+const IconShirt = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M34 8 L16 20 L24 36 L34 30 L34 108 L66 108 L66 30 L76 36 L84 20 L66 8 C66 8 60 15 50 15 C40 15 34 8 34 8 Z" />
+    <line x1="50" y1="20" x2="50" y2="108" />
+    <circle cx="50" cy="40" r="1.4" />
+    <circle cx="50" cy="58" r="1.4" />
+    <circle cx="50" cy="76" r="1.4" />
+    <circle cx="50" cy="94" r="1.4" />
+  </svg>
+);
+const IconDress = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M38 8 L28 20 L34 26 L34 40 L14 108 L86 108 L66 40 L66 26 L72 20 L62 8 C62 8 57 14 50 14 C43 14 38 8 38 8 Z" />
+    <line x1="34" y1="40" x2="66" y2="40" />
+  </svg>
+);
+const IconJacket = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M30 10 L12 24 L20 42 L30 34 L30 110 L46 110 L46 60 L54 60 L54 110 L70 110 L70 34 L80 42 L88 24 L70 10 C70 10 63 20 50 20 C37 20 30 10 30 10 Z" />
+    <line x1="46" y1="24" x2="46" y2="60" />
+  </svg>
+);
+const IconTrouser = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M28 8 L28 40 L18 110 L34 110 L48 46 L50 46 L64 110 L80 110 L70 40 L70 8 Z" />
+    <line x1="28" y1="18" x2="70" y2="18" />
+  </svg>
+);
+const IconSkirt = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M32 10 L68 10 L68 24 L92 104 L8 104 L32 24 Z" />
+    <line x1="32" y1="24" x2="68" y2="24" />
+  </svg>
+);
+const IconKnit = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M34 8 L16 20 L24 36 L34 30 L34 108 L66 108 L66 30 L76 36 L84 20 L66 8 C66 8 60 15 50 15 C40 15 34 8 34 8 Z" />
+    <path d="M34 45 q8 6 16 0 q8 6 16 0 M34 60 q8 6 16 0 q8 6 16 0 M34 75 q8 6 16 0 q8 6 16 0 M34 90 q8 6 16 0 q8 6 16 0" />
+  </svg>
+);
+const IconBag = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M20 34 L80 34 L86 108 L14 108 Z" />
+    <path d="M36 34 C36 18 42 10 50 10 C58 10 64 18 64 34" />
+  </svg>
+);
+const IconJewelry = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <circle cx="50" cy="30" r="18" />
+    <path d="M50 48 L50 92" />
+    <path d="M38 66 L62 66" />
+    <circle cx="50" cy="94" r="4" />
+  </svg>
+);
+const IconCoat = (p) => (
+  <svg viewBox="0 0 100 120" {...p}>
+    <path d="M30 10 L10 26 L20 46 L30 36 L26 112 L50 100 L74 112 L70 36 L80 46 L90 26 L70 10 C70 10 62 22 50 22 C38 22 30 10 30 10 Z" />
+    <line x1="50" y1="22" x2="50" y2="98" />
+  </svg>
+);
+
+/* ---------------------------------------------------------------
+   Product catalogue
+--------------------------------------------------------------- */
+const PRODUCTS = [
+  { id: 1, name: "Nocturne Column Dress", price: 12800, cats: ["new", "women", "dresses"], sizes: ["XS", "S", "M", "L"], icon: IconDress, desc: "A bias-cut column silhouette in double-face crepe, finished with a hand-set back seam.", tag: "New" },
+  { id: 2, name: "Essence Oversized Tee", price: 4200, cats: ["new", "unisex", "tops", "tshirts"], sizes: ["S", "M", "L", "XL"], icon: IconTee, desc: "Heavyweight combed cotton, dropped shoulder, garment-washed for a lived-in drape.", tag: "New" },
+  { id: 3, name: "Atelier Wool Coat", price: 24500, cats: ["new", "women", "outerwear"], sizes: ["S", "M", "L"], icon: IconCoat, desc: "Double-breasted silhouette in brushed Italian wool with horn buttons.", tag: "New" },
+  { id: 4, name: "Tailored Poplin Shirt", price: 7600, cats: ["men", "tops", "shirts"], sizes: ["S", "M", "L", "XL"], icon: IconShirt, desc: "Crisp cotton poplin with a structured collar and mother-of-pearl buttons.", tag: null },
+  { id: 5, name: "Structured Trench", price: 21800, cats: ["men", "outerwear"], sizes: ["M", "L", "XL"], icon: IconJacket, desc: "Water-repellent cotton gabardine, storm flap and belted waist.", tag: null },
+  { id: 6, name: "Pleated Wide Trouser", price: 9400, cats: ["women", "bottoms"], sizes: ["XS", "S", "M", "L"], icon: IconTrouser, desc: "High-rise wide leg in fluid twill with a single pressed pleat.", tag: null },
+  { id: 7, name: "Ivory Silk Slip", price: 11200, cats: ["women", "dresses", "sale"], sizes: ["XS", "S", "M"], icon: IconDress, desc: "Bias-cut mulberry silk slip with adjustable straps.", tag: "Sale", strike: 15500 },
+  { id: 8, name: "Ribbed Knit Polo", price: 6800, cats: ["men", "tops", "tshirts"], sizes: ["S", "M", "L", "XL"], icon: IconKnit, desc: "Fine-gauge rib knit in mercerised cotton with a two-button placket.", tag: null },
+  { id: 9, name: "Minimal Pleat Skirt", price: 8200, cats: ["women", "bottoms", "sale"], sizes: ["XS", "S", "M"], icon: IconSkirt, desc: "Knife-pleated midi skirt in matte satin, elasticated waistband.", tag: "Sale", strike: 10900 },
+  { id: 10, name: "Boxy Denim Jacket", price: 13600, cats: ["unisex", "outerwear"], sizes: ["S", "M", "L", "XL"], icon: IconJacket, desc: "Rigid selvedge denim, boxy cropped fit with raw-edge hem.", tag: null },
+  { id: 11, name: "Merino Crew Knit", price: 9800, cats: ["men", "tops"], sizes: ["S", "M", "L"], icon: IconKnit, desc: "Fully-fashioned merino wool knit with a fine ribbed trim.", tag: null },
+  { id: 12, name: "Signature Tote", price: 15400, cats: ["accessories", "new"], sizes: ["One Size"], icon: IconBag, desc: "Vegetable-tanned leather tote with the WASF monogram debossed.", tag: "New" },
+  { id: 13, name: "Fine Chain Necklace", price: 5200, cats: ["accessories"], sizes: ["One Size"], icon: IconJewelry, desc: "Rhodium-plated chain with a sculpted WA pendant.", tag: null },
+  { id: 14, name: "Essence Tee — Noir", price: 4200, cats: ["unisex", "tops", "tshirts", "sale"], sizes: ["S", "M", "L", "XL"], icon: IconTee, desc: "The signature tee in void black, heavyweight combed cotton.", tag: "Sale", strike: 5200 },
+  { id: 15, name: "Cropped Blazer", price: 16200, cats: ["women", "outerwear", "tops"], sizes: ["XS", "S", "M", "L"], icon: IconJacket, desc: "Sharp-shouldered cropped blazer in Italian wool suiting.", tag: null },
+  { id: 16, name: "Relaxed Linen Shirt", price: 8100, cats: ["men", "women", "tops", "shirts", "new"], sizes: ["S", "M", "L", "XL"], icon: IconShirt, desc: "Washed European linen, relaxed fit, unisex sizing.", tag: "New" },
+  { id: 17, name: "Straight Leg Denim", price: 10600, cats: ["men", "bottoms"], sizes: ["30", "32", "34", "36"], icon: IconTrouser, desc: "Rigid Japanese denim in a clean straight leg with minimal wash.", tag: null },
+  { id: 18, name: "Satin Midi Dress", price: 13900, cats: ["women", "dresses", "new"], sizes: ["XS", "S", "M", "L"], icon: IconDress, desc: "Cowl-neck satin midi dress that skims the body in liquid folds.", tag: "New" },
+  { id: 19, name: "Wide Brim Felt Hat", price: 6400, cats: ["accessories", "sale"], sizes: ["One Size"], icon: IconJewelry, desc: "Hand-blocked wool felt with a grosgrain band.", tag: "Sale", strike: 8200 },
+  { id: 20, name: "Puff-Sleeve Blouse", price: 7900, cats: ["women", "tops", "shirts"], sizes: ["XS", "S", "M", "L"], icon: IconShirt, desc: "Silk-cotton voile blouse with sculpted puff sleeves.", tag: null },
+];
+
+const CATEGORY_TABS = [
+  { key: "all", label: "All" },
+  { key: "new", label: "New Arrivals" },
+  { key: "men", label: "Men" },
+  { key: "women", label: "Women" },
+  { key: "tops", label: "Tops" },
+  { key: "bottoms", label: "Bottoms" },
+  { key: "shirts", label: "Shirts" },
+  { key: "tshirts", label: "T-Shirts" },
+  { key: "dresses", label: "Dresses" },
+  { key: "outerwear", label: "Outerwear" },
+  { key: "accessories", label: "Accessories" },
+  { key: "sale", label: "Sale" },
+];
+
+const fmt = (n) => "Rs. " + n.toLocaleString("en-PK");
+
+/* ---------------------------------------------------------------
+   Scroll reveal hook
+--------------------------------------------------------------- */
+function useReveal() {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, shown];
+}
+
+const Reveal = ({ children, className = "", delay = 0 }) => {
+  const [ref, shown] = useReveal();
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "translateY(0)" : "translateY(28px)",
+        transition: `opacity 0.9s cubic-bezier(.16,.84,.44,1) ${delay}ms, transform 0.9s cubic-bezier(.16,.84,.44,1) ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Stitch divider — signature graphic device (echoes the logo's
+   crossing W / A negative space)
+--------------------------------------------------------------- */
+const Stitch = ({ dark }) => (
+  <div className={`stitch ${dark ? "stitch-dark" : ""}`}>
+    <span className="stitch-line" />
+    <span className="stitch-x">×</span>
+    <span className="stitch-line" />
+  </div>
+);
+
+/* ---------------------------------------------------------------
+   Product Card
+--------------------------------------------------------------- */
+const ProductCard = ({ product, onOpen, onAdd }) => {
+  const Icon = product.icon;
+  return (
+    <div className="pcard">
+      <div className="pcard-media" onClick={() => onOpen(product)}>
+        {product.tag && <span className={`pcard-tag ${product.tag === "Sale" ? "pcard-tag-sale" : ""}`}>{product.tag}</span>}
+        <Icon className="pcard-icon" />
+        <button
+          className="pcard-quick"
+          onClick={(e) => {
+            e.stopPropagation();
+            onAdd(product, product.sizes[0], 1);
+          }}
+        >
+          Quick Add
+        </button>
+      </div>
+      <div className="pcard-body">
+        <div className="pcard-row">
+          <h3 onClick={() => onOpen(product)}>{product.name}</h3>
+        </div>
+        <p className="pcard-desc">{product.desc}</p>
+        <div className="pcard-sizes">
+          {product.sizes.slice(0, 5).map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
+        <div className="pcard-row pcard-price-row">
+          <div className="pcard-price">
+            {product.strike && <span className="strike">{fmt(product.strike)}</span>}
+            <span>{fmt(product.price)}</span>
+          </div>
+          <button className="pcard-view" onClick={() => onOpen(product)}>
+            View Product
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Header
+--------------------------------------------------------------- */
+const Header = ({ view, setView, cartCount, openCart, openSearch, dark }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = [
+    { key: "home", label: "Home" },
+    { key: "shop", label: "Shop" },
+    { key: "new", label: "New Arrivals" },
+    { key: "about", label: "About" },
+    { key: "featured", label: "Featured" },
+    { key: "contact", label: "Contact" },
+  ];
+
+  const go = (key) => {
+    setMenuOpen(false);
+    setView(key);
+  };
+
+  return (
+    <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
+      <div className="site-header-inner">
+        <button className="hamburger" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <button className="brand" onClick={() => go("home")} aria-label="WASF home">
+          <img src={LOGO_WHITE} alt="WASF" />
+        </button>
+
+        <nav className="main-nav">
+          {links.map((l) => (
+            <button
+              key={l.key}
+              className={`main-nav-link ${view === l.key ? "active" : ""}`}
+              onClick={() => go(l.key)}
+            >
+              {l.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="header-icons">
+          <button aria-label="Search" onClick={openSearch}>
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.2" y2="16.2" /></svg>
+          </button>
+          <button aria-label="Account">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+          </button>
+          <button aria-label="Shopping bag" className="bag-btn" onClick={openCart}>
+            <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 13H7L6 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>
+            {cartCount > 0 && <span className="bag-count">{cartCount}</span>}
+          </button>
+        </div>
+      </div>
+
+      <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
+        <div className="mobile-menu-top">
+          <img src={LOGO_WHITE} alt="WASF" />
+          <button onClick={() => setMenuOpen(false)} aria-label="Close menu">✕</button>
+        </div>
+        <nav>
+          {links.map((l) => (
+            <button key={l.key} onClick={() => go(l.key)}>
+              {l.label}
+            </button>
+          ))}
+        </nav>
+        <div className="mobile-menu-foot">
+          <p>WEAR YOUR ESSENCE</p>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Marquee ticker
+--------------------------------------------------------------- */
+const Marquee = () => {
+  const words = ["WEAR YOUR ESSENCE", "MONOCHROME BY DESIGN", "ATELIER CUT", "NEW SEASON", "WASF BY SHUMAILA"];
+  const content = words.join("   ×   ");
+  return (
+    <div className="marquee">
+      <div className="marquee-track">
+        <span>{content}&nbsp;&nbsp;&nbsp;×&nbsp;&nbsp;&nbsp;</span>
+        <span aria-hidden="true">{content}&nbsp;&nbsp;&nbsp;×&nbsp;&nbsp;&nbsp;</span>
+      </div>
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Hero
+--------------------------------------------------------------- */
+const Hero = ({ setView }) => (
+  <section className="hero">
+    <div className="hero-bg" />
+    <div className="hero-content">
+      <img src={LOGO_WHITE} alt="WASF" className="hero-logo" />
+      <h1>
+        Silhouettes cut
+        <br />
+        <em>in silence.</em>
+      </h1>
+      <p>
+        WASF by Shumaila is a study in restraint — considered tailoring and
+        fluid drape, rendered entirely in black and white for those who wear
+        their essence, not a trend.
+      </p>
+      <div className="hero-cta">
+        <button className="btn btn-light" onClick={() => setView("shop")}>
+          Shop Now
+        </button>
+        <button className="btn btn-ghost" onClick={() => setView("featured")}>
+          Explore Collection
+        </button>
+      </div>
+    </div>
+    <div className="hero-scroll">
+      <span />
+      <p>Scroll</p>
+    </div>
+  </section>
+);
+
+/* ---------------------------------------------------------------
+   Home page sections
+--------------------------------------------------------------- */
+const StatStrip = () => (
+  <div className="stat-strip">
+    {[
+      ["01", "Hand-finished garments"],
+      ["02", "Two colours, endless form"],
+      ["03", "Designed & cut in-house"],
+      ["04", "Considered, not fast"],
+    ].map(([n, t]) => (
+      <div key={n} className="stat-item">
+        <span>{n}</span>
+        <p>{t}</p>
+      </div>
+    ))}
+  </div>
+);
+
+const NewArrivalsStrip = ({ onOpen, onAdd }) => {
+  const items = PRODUCTS.filter((p) => p.cats.includes("new"));
+  return (
+    <section className="section section-light" id="new-arrivals">
+      <Reveal className="section-head">
+        <span className="eyebrow">Just Landed</span>
+        <h2>New Arrivals</h2>
+      </Reveal>
+      <Reveal delay={120}>
+        <div className="hscroll">
+          {items.map((p) => (
+            <div className="hscroll-item" key={p.id}>
+              <ProductCard product={p} onOpen={onOpen} onAdd={onAdd} />
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
+};
+
+const AboutSection = () => (
+  <section className="section section-dark about-section" id="about">
+    <div className="about-grid">
+      <Reveal className="about-visual">
+        <div className="about-frame">
+          <img src={LOGO_WHITE} alt="WASF monogram" />
+        </div>
+      </Reveal>
+      <Reveal delay={150} className="about-copy">
+        <span className="eyebrow">About WASF</span>
+        <h2>Wear your essence.</h2>
+        <p>
+          WASF by Shumaila was founded on a single conviction: that true
+          luxury is quiet. Every piece begins as a sketch in black ink on
+          white paper, and stays that way in spirit — pared back to line,
+          proportion, and cloth.
+        </p>
+        <p>
+          We work in a disciplined palette of black and white, letting cut
+          and texture carry the language that colour usually speaks. Each
+          collection is produced in considered volumes, hand-finished by
+          artisans who treat construction as craft.
+        </p>
+        <Stitch />
+        <p className="about-signoff">— Shumaila, Founder &amp; Creative Director</p>
+      </Reveal>
+    </div>
+  </section>
+);
+
+const FeaturedCollection = ({ setView }) => (
+  <section className="section featured-section" id="featured">
+    <Reveal className="featured-inner">
+      <span className="eyebrow eyebrow-light">Featured Collection</span>
+      <h2>The Monochrome Edit</h2>
+      <p>
+        A capsule of essential silhouettes — the column dress, the tailored
+        shirt, the sculpted coat — built to move seamlessly between seasons.
+      </p>
+      <div className="featured-grid">
+        {["Nocturne", "Structured", "Fluid"].map((t, i) => {
+          const Icon = [IconDress, IconJacket, IconShirt][i];
+          return (
+            <div key={t} className="featured-card">
+              <Icon className="featured-icon" />
+              <h4>{t}</h4>
+              <p>{["Evening column silhouettes", "Sculpted outerwear & tailoring", "Fluid tops & softly cut shirting"][i]}</p>
+            </div>
+          );
+        })}
+      </div>
+      <button className="btn btn-light" onClick={() => setView("shop")}>
+        View Full Collection
+      </button>
+    </Reveal>
+  </section>
+);
+
+const ContactSection = () => (
+  <section className="section section-dark contact-section" id="contact">
+    <Reveal className="contact-inner">
+      <span className="eyebrow">Get in Touch</span>
+      <h2>We'd love to hear from you</h2>
+      <div className="contact-grid">
+        <a className="contact-line" href="tel:03056630003">
+          <svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 2A11 11 0 0 0 14 15l2-2.5 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" /></svg>
+          <span>0305-6630003</span>
+        </a>
+        <a className="contact-line" href="mailto:rameenshahzad07@gmail.com">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 6l9 7 9-7" /></svg>
+          <span>rameenshahzad07@gmail.com</span>
+        </a>
+      </div>
+      <div className="social-row">
+        {["Instagram", "Facebook", "TikTok", "WhatsApp"].map((s) => (
+          <a key={s} href="#top" onClick={(e) => e.preventDefault()}>
+            {s}
+          </a>
+        ))}
+      </div>
+      <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+        <div className="cf-row">
+          <input placeholder="Full name" required />
+          <input placeholder="Email address" type="email" required />
+        </div>
+        <textarea placeholder="Tell us what you're looking for…" rows={4} required />
+        <button className="btn btn-light" type="submit">
+          Send Message
+        </button>
+      </form>
+    </Reveal>
+  </section>
+);
+
+/* ---------------------------------------------------------------
+   Shop page
+--------------------------------------------------------------- */
+const ShopPage = ({ onOpen, onAdd, initialCat }) => {
+  const [active, setActive] = useState(initialCat || "all");
+  const [sort, setSort] = useState("featured");
+
+  useEffect(() => {
+    setActive(initialCat || "all");
+  }, [initialCat]);
+
+  let items = active === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.cats.includes(active));
+  items = [...items];
+  if (sort === "low") items.sort((a, b) => a.price - b.price);
+  if (sort === "high") items.sort((a, b) => b.price - a.price);
+
+  return (
+    <section className="shop-page">
+      <div className="shop-banner">
+        <h1>The Collection</h1>
+        <p>Considered silhouettes in black and white — {PRODUCTS.length} pieces, one language.</p>
+      </div>
+      <div className="shop-filters">
+        <div className="chip-row">
+          {CATEGORY_TABS.map((c) => (
+            <button
+              key={c.key}
+              className={`chip ${active === c.key ? "chip-active" : ""}`}
+              onClick={() => setActive(c.key)}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} className="sort-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+      <p className="shop-count">{items.length} items</p>
+      <div className="product-grid">
+        {items.map((p) => (
+          <Reveal key={p.id}>
+            <ProductCard product={p} onOpen={onOpen} onAdd={onAdd} />
+          </Reveal>
+        ))}
+      </div>
+      {items.length === 0 && <p className="empty-msg">No pieces in this edit yet — check back soon.</p>}
+    </section>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Product Detail page
+--------------------------------------------------------------- */
+const ProductDetail = ({ product, onAdd, onOpen, setView }) => {
+  const [size, setSize] = useState(product.sizes[0]);
+  const [qty, setQty] = useState(1);
+  const [tab, setTab] = useState("details");
+  const [added, setAdded] = useState(false);
+  const Icon = product.icon;
+
+  useEffect(() => {
+    setSize(product.sizes[0]);
+    setQty(1);
+    setAdded(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [product]);
+
+  const related = PRODUCTS.filter((p) => p.id !== product.id && p.cats.some((c) => product.cats.includes(c))).slice(0, 4);
+
+  return (
+    <section className="pd-page">
+      <div className="pd-crumb">
+        <button onClick={() => setView("shop")}>Shop</button> / <span>{product.name}</span>
+      </div>
+      <div className="pd-grid">
+        <div className="pd-gallery">
+          <div className="pd-main-img">
+            <Icon className="pd-icon" />
+          </div>
+          <div className="pd-thumbs">
+            {[0, 1, 2, 3].map((i) => (
+              <div className="pd-thumb" key={i}>
+                <Icon />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="pd-info">
+          {product.tag && <span className={`pcard-tag pd-tag ${product.tag === "Sale" ? "pcard-tag-sale" : ""}`}>{product.tag}</span>}
+          <h1>{product.name}</h1>
+          <div className="pd-price">
+            {product.strike && <span className="strike">{fmt(product.strike)}</span>}
+            <span>{fmt(product.price)}</span>
+          </div>
+          <p className="pd-desc">{product.desc}</p>
+
+          <div className="pd-size">
+            <p className="pd-label">Size</p>
+            <div className="size-row">
+              {product.sizes.map((s) => (
+                <button key={s} className={`size-box ${size === s ? "size-box-active" : ""}`} onClick={() => setSize(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="pd-qty">
+            <p className="pd-label">Quantity</p>
+            <div className="qty-stepper">
+              <button onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
+              <span>{qty}</span>
+              <button onClick={() => setQty((q) => q + 1)}>+</button>
+            </div>
+          </div>
+
+          <div className="pd-actions">
+            <button
+              className="btn btn-outline-dark"
+              onClick={() => {
+                onAdd(product, size, qty);
+                setAdded(true);
+                setTimeout(() => setAdded(false), 1800);
+              }}
+            >
+              {added ? "Added ✓" : "Add to Cart"}
+            </button>
+            <button
+              className="btn btn-dark"
+              onClick={() => {
+                onAdd(product, size, qty);
+                setView("checkout");
+              }}
+            >
+              Buy Now
+            </button>
+          </div>
+
+          <div className="pd-tabs">
+            <div className="pd-tab-head">
+              {["details", "shipping", "care"].map((t) => (
+                <button key={t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>
+                  {t[0].toUpperCase() + t.slice(1)}
+                </button>
+              ))}
+            </div>
+            <div className="pd-tab-body">
+              {tab === "details" && <p>Cut from premium cloth and finished by hand. Model is 5'9" wearing size S. Made responsibly in small batches.</p>}
+              {tab === "shipping" && <p>Nationwide delivery in 3–5 working days. Free shipping on orders over Rs. 10,000. Easy 7-day exchanges.</p>}
+              {tab === "care" && <p>Dry clean recommended. Store on a padded hanger away from direct sunlight to preserve shape and finish.</p>}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <div className="related-section">
+          <Stitch />
+          <h3>You may also like</h3>
+          <div className="hscroll">
+            {related.map((p) => (
+              <div className="hscroll-item" key={p.id}>
+                <ProductCard product={p} onOpen={onOpen} onAdd={onAdd} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Cart Drawer
+--------------------------------------------------------------- */
+const CartDrawer = ({ open, onClose, cart, updateQty, removeItem, setView }) => {
+  const total = cart.reduce((s, c) => s + c.product.price * c.qty, 0);
+  return (
+    <>
+      <div className={`overlay ${open ? "overlay-show" : ""}`} onClick={onClose} />
+      <aside className={`cart-drawer ${open ? "cart-drawer-open" : ""}`}>
+        <div className="cart-head">
+          <h3>Shopping Bag ({cart.length})</h3>
+          <button onClick={onClose} aria-label="Close bag">✕</button>
+        </div>
+        <div className="cart-items">
+          {cart.length === 0 && <p className="empty-msg">Your bag is empty.</p>}
+          {cart.map((c, i) => {
+            const Icon = c.product.icon;
+            return (
+              <div className="cart-item" key={i}>
+                <div className="cart-item-icon">
+                  <Icon />
+                </div>
+                <div className="cart-item-info">
+                  <h4>{c.product.name}</h4>
+                  <p>
+                    Size {c.size} · {fmt(c.product.price)}
+                  </p>
+                  <div className="qty-stepper qty-stepper-sm">
+                    <button onClick={() => updateQty(i, Math.max(1, c.qty - 1))}>−</button>
+                    <span>{c.qty}</span>
+                    <button onClick={() => updateQty(i, c.qty + 1)}>+</button>
+                  </div>
+                </div>
+                <button className="cart-remove" onClick={() => removeItem(i)} aria-label="Remove">
+                  ✕
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        {cart.length > 0 && (
+          <div className="cart-foot">
+            <div className="cart-total-row">
+              <span>Subtotal</span>
+              <span>{fmt(total)}</span>
+            </div>
+            <button
+              className="btn btn-dark full-w"
+              onClick={() => {
+                onClose();
+                setView("checkout");
+              }}
+            >
+              Checkout
+            </button>
+          </div>
+        )}
+      </aside>
+    </>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Checkout (simple confirmation view)
+--------------------------------------------------------------- */
+const CheckoutPage = ({ cart, setView }) => {
+  const total = cart.reduce((s, c) => s + c.product.price * c.qty, 0);
+  return (
+    <section className="checkout-page">
+      <Stitch />
+      <h1>Checkout</h1>
+      {cart.length === 0 ? (
+        <p>Your bag is empty. <button className="link-btn" onClick={() => setView("shop")}>Continue shopping</button></p>
+      ) : (
+        <>
+          <div className="checkout-list">
+            {cart.map((c, i) => (
+              <div className="checkout-row" key={i}>
+                <span>{c.product.name} × {c.qty} ({c.size})</span>
+                <span>{fmt(c.product.price * c.qty)}</span>
+              </div>
+            ))}
+          </div>
+          <div className="checkout-total">
+            <span>Total</span>
+            <span>{fmt(total)}</span>
+          </div>
+          <p className="checkout-note">This is a preview storefront — connect a payment processor to accept live orders.</p>
+          <button className="btn btn-dark" onClick={() => setView("shop")}>
+            Continue Shopping
+          </button>
+        </>
+      )}
+    </section>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Search overlay
+--------------------------------------------------------------- */
+const SearchOverlay = ({ open, onClose, onOpen }) => {
+  const [q, setQ] = useState("");
+  const results = q.length > 0 ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(q.toLowerCase())).slice(0, 6) : [];
+  useEffect(() => {
+    if (!open) setQ("");
+  }, [open]);
+  return (
+    <div className={`search-overlay ${open ? "search-overlay-open" : ""}`}>
+      <div className="search-inner">
+        <div className="search-bar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.2" y2="16.2" /></svg>
+          <input autoFocus={open} placeholder="Search the collection…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <button onClick={onClose} aria-label="Close search">✕</button>
+        </div>
+        <div className="search-results">
+          {results.map((p) => (
+            <button
+              key={p.id}
+              className="search-result"
+              onClick={() => {
+                onOpen(p);
+                onClose();
+              }}
+            >
+              <span>{p.name}</span>
+              <span>{fmt(p.price)}</span>
+            </button>
+          ))}
+          {q.length > 0 && results.length === 0 && <p className="empty-msg">No results for "{q}"</p>}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------
+   Footer
+--------------------------------------------------------------- */
+const Footer = ({ setView }) => (
+  <footer className="site-footer">
+    <div className="footer-top">
+      <div className="footer-brand">
+        <img src={LOGO_WHITE} alt="WASF" />
+        <p>Wear your essence — considered fashion in black and white.</p>
+      </div>
+      <div className="footer-col">
+        <h5>Quick Links</h5>
+        <button onClick={() => setView("home")}>Home</button>
+        <button onClick={() => setView("shop")}>Shop</button>
+        <button onClick={() => setView("about")}>About WASF</button>
+        <button onClick={() => setView("contact")}>Contact</button>
+      </div>
+      <div className="footer-col">
+        <h5>Shop</h5>
+        <button onClick={() => setView("shop")}>New Arrivals</button>
+        <button onClick={() => setView("shop")}>Women</button>
+        <button onClick={() => setView("shop")}>Men</button>
+        <button onClick={() => setView("shop")}>Sale</button>
+      </div>
+      <div className="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:03056630003">0305-6630003</a>
+        <a href="mailto:rameenshahzad07@gmail.com">rameenshahzad07@gmail.com</a>
+        <div className="footer-social">
+          {["IG", "FB", "TT"].map((s) => (
+            <a key={s} href="#top" onClick={(e) => e.preventDefault()}>
+              {s}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div className="footer-bottom">
+      <p>© {new Date().getFullYear()} WASF by Shumaila. All rights reserved.</p>
+      <p>Website designed by Rameen Shahzad</p>
+    </div>
+  </footer>
+);
+
+/* ---------------------------------------------------------------
+   Root App
+--------------------------------------------------------------- */
+function App() {
+  const [view, setViewRaw] = useState("home");
+  const [activeCat, setActiveCat] = useState("all");
+  const [selectedProduct, setSelectedProduct] = useState(PRODUCTS[0]);
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  const setView = useCallback((v) => {
+    setViewRaw(v);
+    window.scrollTo(0, 0);
+  }, []);
+
+  const openProduct = useCallback((p) => {
+    setSelectedProduct(p);
+    setViewRaw("product");
+    window.scrollTo(0, 0);
+  }, []);
+
+  const openShopCat = useCallback((cat) => {
+    setActiveCat(cat);
+    setViewRaw("shop");
+    window.scrollTo(0, 0);
+  }, []);
+
+  const addToCart = useCallback((product, size, qty) => {
+    setCart((prev) => {
+      const idx = prev.findIndex((c) => c.product.id === product.id && c.size === size);
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], qty: next[idx].qty + qty };
+        return next;
+      }
+      return [...prev, { product, size, qty }];
+    });
+    setToast(`${product.name} added to bag`);
+    setTimeout(() => setToast(null), 2200);
+  }, []);
+
+  const updateQty = (i, qty) => setCart((prev) => prev.map((c, idx) => (idx === i ? { ...c, qty } : c)));
+  const removeItem = (i) => setCart((prev) => prev.filter((_, idx) => idx !== i));
+  const cartCount = cart.reduce((s, c) => s + c.qty, 0);
+
+  useEffect(() => {
+    if (view === "new") {
+      setActiveCat("new");
+      setViewRaw("shop");
+    }
+  }, [view]);
+
+  return (
+    <div className="wasf-root" id="top">
+      <style>{CSS}</style>
+
+      <Header view={view} setView={setView} cartCount={cartCount} openCart={() => setCartOpen(true)} openSearch={() => setSearchOpen(true)} />
+
+      {toast && <div className="toast">{toast}</div>}
+
+      <main>
+        {view === "home" && (
+          <>
+            <Hero setView={setView} />
+            <Marquee />
+            <StatStrip />
+            <NewArrivalsStrip onOpen={openProduct} onAdd={addToCart} />
+            <FeaturedCollection setView={setView} />
+            <AboutSection />
+            <Marquee />
+            <ContactSection />
+          </>
+        )}
+
+        {view === "shop" && (
+          <>
+            <ShopPage onOpen={openProduct} onAdd={addToCart} initialCat={activeCat} />
+          </>
+        )}
+
+        {view === "product" && selectedProduct && (
+          <ProductDetail product={selectedProduct} onAdd={addToCart} onOpen={openProduct} setView={setView} />
+        )}
+
+        {view === "about" && (
+          <>
+            <div className="page-spacer" />
+            <AboutSection />
+            <Marquee />
+          </>
+        )}
+
+        {view === "featured" && (
+          <>
+            <div className="page-spacer" />
+            <FeaturedCollection setView={setView} />
+            <Marquee />
+          </>
+        )}
+
+        {view === "contact" && (
+          <>
+            <div className="page-spacer" />
+            <ContactSection />
+          </>
+        )}
+
+        {view === "checkout" && <CheckoutPage cart={cart} setView={setView} />}
+      </main>
+
+      <Footer setView={setView} />
+
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} updateQty={updateQty} removeItem={removeItem} setView={setView} />
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} onOpen={openProduct} />
+    </div>
+  );
+}
+
+/* ================================================================
+   STYLES
+================================================================ */
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Inter:wght@300;400;500;600&display=swap');
+
+.wasf-root, .wasf-root * { box-sizing: border-box; }
+.wasf-root {
+  --black: #0a0a0a;
+  --ink: #111111;
+  --white: #ffffff;
+  --paper: #f6f4ef;
+  --gray: #8a8a85;
+  --line-d: rgba(255,255,255,0.14);
+  --line-l: rgba(10,10,10,0.12);
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.wasf-root h1, .wasf-root h2, .wasf-root h3, .wasf-root h4 {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.wasf-root em { font-style: italic; font-weight: 400; }
+.wasf-root p { margin: 0; line-height: 1.7; color: inherit; }
+.wasf-root button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+.wasf-root a { color: inherit; text-decoration: none; }
+.wasf-root ::selection { background: var(--white); color: var(--black); }
+.wasf-root svg { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.eyebrow { display:inline-block; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
+.eyebrow-light { color: rgba(255,255,255,0.55); }
+
+/* ---------- Buttons ---------- */
+.btn { padding: 15px 34px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid currentColor; transition: all .35s cubic-bezier(.16,.84,.44,1); white-space: nowrap; }
+.btn-light { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn-light:hover { background: transparent; color: var(--white); }
+.btn-ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.45); }
+.btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+.btn-dark { background: var(--black); color: var(--white); border-color: var(--black); }
+.btn-dark:hover { background: var(--white); color: var(--black); }
+.btn-outline-dark { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-outline-dark:hover { background: var(--ink); color: var(--white); }
+.full-w { width: 100%; }
+.link-btn { text-decoration: underline; }
+
+/* ---------- Header ---------- */
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 500; background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent); transition: background .4s ease, backdrop-filter .4s ease, border-color .4s ease; border-bottom: 1px solid transparent; }
+.site-header-scrolled { background: rgba(10,10,10,0.86); backdrop-filter: blur(10px); border-color: var(--line-d); }
+.site-header-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; }
+.brand { padding: 0; }
+.brand img { height: 40px; display: block; }
+.main-nav { display: flex; gap: 34px; }
+.main-nav-link { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 0; position: relative; color: rgba(255,255,255,0.82); }
+.main-nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:1px; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.main-nav-link:hover, .main-nav-link.active { color: var(--white); }
+.main-nav-link:hover::after, .main-nav-link.active::after { transform: scaleX(1); }
+.header-icons { display: flex; align-items: center; gap: 20px; }
+.header-icons button { position: relative; width: 22px; height: 22px; }
+.header-icons svg { width: 20px; height: 20px; }
+.bag-count { position: absolute; top: -8px; right: -10px; background: var(--white); color: var(--black); font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display:flex; align-items:center; justify-content:center; font-weight: 600; }
+.hamburger { display: none; flex-direction: column; gap: 5px; width: 24px; }
+.hamburger span { height: 1px; background: var(--white); width: 100%; }
+
+.mobile-menu { position: fixed; inset: 0; background: var(--black); z-index: 600; transform: translateX(-100%); transition: transform .4s cubic-bezier(.16,.84,.44,1); padding: 24px; display: flex; flex-direction: column; }
+.mobile-menu-open { transform: translateX(0); }
+.mobile-menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; }
+.mobile-menu-top img { height: 34px; }
+.mobile-menu-top button { font-size: 20px; }
+.mobile-menu nav { display: flex; flex-direction: column; gap: 26px; }
+.mobile-menu nav button { font-family: 'Bodoni Moda', serif; font-size: 30px; text-align: left; }
+.mobile-menu-foot { margin-top: auto; padding-top: 30px; border-top: 1px solid var(--line-d); }
+.mobile-menu-foot p { font-size: 11px; letter-spacing: 0.24em; color: var(--gray); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 140px 24px 80px; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.07), transparent 55%),
+  radial-gradient(ellipse at 75% 80%, rgba(255,255,255,0.05), transparent 50%),
+  repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 90px),
+  var(--black); }
+.hero-content { position: relative; z-index: 2; max-width: 760px; display: flex; flex-direction: column; align-items: center; animation: heroIn 1.1s cubic-bezier(.16,.84,.44,1) both; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(24px);} to { opacity:1; transform:none; } }
+.hero-logo { height: 120px; margin-bottom: 36px; opacity: 0.96; }
+.hero h1 { font-size: clamp(42px, 7vw, 84px); line-height: 1.04; font-weight: 500; }
+.hero p { max-width: 520px; margin: 26px auto 40px; color: rgba(255,255,255,0.68); font-size: 15px; }
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.hero-scroll { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+.hero-scroll span { width: 1px; height: 42px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6)); animation: scrollLine 1.8s ease-in-out infinite; }
+@keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.hero-scroll p { font-size: 10px; letter-spacing: 0.3em; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+
+/* ---------- Marquee ---------- */
+.marquee { border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); overflow: hidden; padding: 22px 0; background: var(--black); }
+.marquee-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.marquee-track span { font-family: 'Bodoni Moda', serif; font-size: 20px; letter-spacing: 0.06em; white-space: nowrap; padding-right: 4px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Stitch divider ---------- */
+.stitch { display: flex; align-items: center; gap: 14px; margin: 26px 0; }
+.stitch-line { flex: 1; max-width: 64px; height: 1px; background: var(--line-l); }
+.stitch-dark .stitch-line { background: var(--line-d); }
+.stitch-x { font-family: 'Bodoni Moda', serif; font-size: 14px; color: var(--gray); }
+
+/* ---------- Sections ---------- */
+.section { padding: 110px 32px; }
+.section-light { background: var(--paper); color: var(--ink); }
+.section-dark { background: var(--black); color: var(--white); }
+.section-head { max-width: 1320px; margin: 0 auto 46px; }
+.section-head h2 { font-size: clamp(30px, 4vw, 48px); }
+.page-spacer { height: 96px; }
+
+/* ---------- Stat strip ---------- */
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1320px; margin: 0 auto; padding: 70px 32px; gap: 30px; }
+.stat-item span { font-family: 'Bodoni Moda', serif; font-size: 13px; color: var(--gray); }
+.stat-item p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,0.86); max-width: 220px; }
+
+/* ---------- Horizontal scroll ---------- */
+.hscroll { display: flex; gap: 22px; overflow-x: auto; padding: 4px 0 20px; max-width: 1320px; margin: 0 auto; scroll-snap-type: x proximity; }
+.hscroll::-webkit-scrollbar { height: 4px; }
+.hscroll::-webkit-scrollbar-thumb { background: var(--line-l); }
+.hscroll-item { min-width: 300px; scroll-snap-align: start; }
+
+/* ---------- Product card ---------- */
+.pcard { display: flex; flex-direction: column; }
+.pcard-media { position: relative; aspect-ratio: 3/4; background: linear-gradient(155deg, #ffffff 0%, #ececea 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+.pcard-icon { width: 46%; height: 46%; color: var(--ink); transition: transform .5s cubic-bezier(.16,.84,.44,1); }
+.pcard-media:hover .pcard-icon { transform: scale(1.08) translateY(-4px); }
+.pcard-tag { position: absolute; top: 12px; left: 12px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; background: var(--ink); color: var(--white); padding: 5px 10px; z-index: 2; }
+.pcard-tag-sale { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+.pcard-quick { position: absolute; left: 12px; right: 12px; bottom: -46px; background: var(--ink); color: var(--white); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px; transition: bottom .35s cubic-bezier(.16,.84,.44,1); }
+.pcard-media:hover .pcard-quick { bottom: 12px; }
+.pcard-body { padding: 16px 2px; color: var(--ink); }
+.pcard-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pcard-body h3 { font-size: 16px; font-weight: 500; cursor: pointer; }
+.pcard-desc { font-size: 12.5px; color: #6f6f6a; margin: 8px 0 10px; line-height: 1.55; min-height: 38px; }
+.pcard-sizes { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.pcard-sizes span { font-size: 10px; letter-spacing: 0.04em; border: 1px solid rgba(10,10,10,0.22); padding: 3px 7px; color: #555; }
+.pcard-price-row { align-items: center; margin-top: 4px; }
+.pcard-price { display: flex; flex-direction: column; font-family: 'Bodoni Moda', serif; font-size: 15px; }
+.pcard-price .strike { text-decoration: line-through; color: #9a9a95; font-size: 12px; }
+.pcard-view { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+/* On dark sections, product cards need light body area handled automatically since body bg is set by media wrapper gradient */
+.section-dark .pcard-body { color: var(--white); }
+.section-dark .pcard-desc { color: rgba(255,255,255,0.55); }
+.section-dark .pcard-sizes span { border-color: var(--line-d); color: rgba(255,255,255,0.7); }
+.section-dark .pcard-view { border-color: var(--white); }
+
+/* ---------- About ---------- */
+.about-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: center; }
+.about-frame { aspect-ratio: 4/5; background: linear-gradient(150deg,#141414,#000); display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-d); }
+.about-frame img { width: 46%; opacity: 0.92; }
+.about-copy h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 22px; }
+.about-copy p { color: rgba(255,255,255,0.7); font-size: 15px; margin-bottom: 16px; max-width: 520px; }
+.about-signoff { font-family: 'Bodoni Moda', serif; font-style: italic; color: rgba(255,255,255,0.85) !important; }
+
+/* ---------- Featured ---------- */
+.featured-section { background: var(--paper); color: var(--ink); text-align: center; }
+.featured-inner { max-width: 980px; margin: 0 auto; }
+.featured-inner h2 { font-size: clamp(30px, 4.4vw, 50px); margin-bottom: 16px; }
+.featured-inner > p { max-width: 520px; margin: 0 auto 50px; color: #6f6f6a; }
+.featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 50px; }
+.featured-card { background: #fff; padding: 44px 24px; border: 1px solid var(--line-l); transition: transform .4s ease, box-shadow .4s ease; }
+.featured-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(0,0,0,0.08); }
+.featured-icon { width: 56px; height: 56px; margin-bottom: 20px; color: var(--ink); }
+.featured-card h4 { font-size: 19px; margin-bottom: 8px; }
+.featured-card p { font-size: 13px; color: #767671; }
+
+/* ---------- Contact ---------- */
+.contact-section { text-align: center; }
+.contact-inner { max-width: 640px; margin: 0 auto; }
+.contact-inner h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 40px; }
+.contact-grid { display: flex; flex-direction: column; gap: 18px; margin-bottom: 32px; }
+.contact-line { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Bodoni Moda', serif; font-size: 22px; padding: 16px; border: 1px solid var(--line-d); transition: background .3s ease, border-color .3s ease; }
+.contact-line:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.4); }
+.contact-line svg { width: 20px; height: 20px; flex-shrink: 0; }
+.social-row { display: flex; gap: 26px; justify-content: center; margin-bottom: 50px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.social-row a:hover { color: var(--white); }
+.contact-form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form input, .contact-form textarea { background: transparent; border: 1px solid var(--line-d); color: var(--white); padding: 14px 16px; font-family: inherit; font-size: 14px; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--white); }
+.contact-form button { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- Shop Page ---------- */
+.shop-page { padding: 150px 32px 100px; max-width: 1400px; margin: 0 auto; background: var(--paper); color: var(--ink); min-height: 100vh; }
+.shop-banner { text-align: center; margin-bottom: 46px; }
+.shop-banner h1 { font-size: clamp(34px, 5vw, 56px); }
+.shop-banner p { color: #6f6f6a; margin-top: 14px; }
+.shop-filters { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line-l); border-bottom: 1px solid var(--line-l); padding: 18px 0; margin-bottom: 8px; }
+.chip-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { font-size: 11.5px; letter-spacing: 0.06em; padding: 9px 16px; border: 1px solid rgba(10,10,10,0.2); text-transform: uppercase; color: #555; transition: all .25s ease; }
+.chip:hover { border-color: var(--ink); color: var(--ink); }
+.chip-active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.sort-select { border: 1px solid rgba(10,10,10,0.2); background: transparent; padding: 10px 14px; font-size: 12px; color: #444; }
+.shop-count { font-size: 12px; color: #8a8a85; margin: 18px 2px; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; }
+.empty-msg { text-align: center; padding: 60px 0; color: #8a8a85; }
+
+/* ---------- Product Detail ---------- */
+.pd-page { padding: 150px 32px 100px; max-width: 1320px; margin: 0 auto; background: var(--paper); color: var(--ink); min-height: 100vh; }
+.pd-crumb { font-size: 12px; color: #8a8a85; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.04em; }
+.pd-crumb button { text-decoration: underline; color: #8a8a85; }
+.pd-grid { display: grid; grid-template-columns: 1fr 0.85fr; gap: 64px; }
+.pd-main-img { aspect-ratio: 4/5; background: linear-gradient(155deg,#fff,#ececea); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.pd-icon { width: 44%; height: 44%; color: var(--ink); }
+.pd-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.pd-thumb { aspect-ratio: 1; background: #fff; border: 1px solid var(--line-l); display: flex; align-items: center; justify-content: center; padding: 14px; cursor: pointer; }
+.pd-thumb svg { width: 100%; height: 100%; color: var(--ink); opacity: 0.75; }
+.pd-tag { position: static; display: inline-block; margin-bottom: 14px; }
+.pd-info h1 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 14px; }
+.pd-price { display: flex; gap: 12px; align-items: baseline; font-family: 'Bodoni Moda', serif; font-size: 24px; margin-bottom: 20px; }
+.pd-price .strike { text-decoration: line-through; color: #9a9a95; font-size: 16px; }
+.pd-desc { color: #5c5c57; font-size: 15px; margin-bottom: 30px; max-width: 460px; }
+.pd-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6f6f6a; margin-bottom: 10px; }
+.pd-size { margin-bottom: 26px; }
+.size-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.size-box { min-width: 46px; padding: 10px 14px; border: 1px solid rgba(10,10,10,0.25); font-size: 12.5px; transition: all .2s ease; }
+.size-box:hover { border-color: var(--ink); }
+.size-box-active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.pd-qty { margin-bottom: 30px; }
+.qty-stepper { display: inline-flex; align-items: center; border: 1px solid rgba(10,10,10,0.25); }
+.qty-stepper button { width: 40px; height: 40px; font-size: 16px; }
+.qty-stepper span { width: 40px; text-align: center; font-size: 14px; }
+.qty-stepper-sm button { width: 26px; height: 26px; font-size: 13px; }
+.qty-stepper-sm span { width: 24px; font-size: 12px; }
+.pd-actions { display: flex; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; }
+.pd-actions .btn { flex: 1; min-width: 160px; }
+.pd-tabs { border-top: 1px solid var(--line-l); padding-top: 22px; }
+.pd-tab-head { display: flex; gap: 26px; margin-bottom: 16px; }
+.pd-tab-head button { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8a85; padding-bottom: 6px; border-bottom: 1px solid transparent; }
+.pd-tab-head button.active { color: var(--ink); border-color: var(--ink); }
+.pd-tab-body p { color: #5c5c57; font-size: 14px; max-width: 480px; }
+.related-section { margin-top: 100px; }
+.related-section h3 { font-size: 24px; margin-bottom: 26px; text-align: center; }
+
+/* ---------- Cart Drawer ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 700; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.overlay-show { opacity: 1; pointer-events: auto; }
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); background: var(--white); color: var(--ink); z-index: 800; transform: translateX(100%); transition: transform .45s cubic-bezier(.16,.84,.44,1); display: flex; flex-direction: column; }
+.cart-drawer-open { transform: translateX(0); }
+.cart-head { display: flex; justify-content: space-between; align-items: center; padding: 24px; border-bottom: 1px solid var(--line-l); }
+.cart-head h3 { font-size: 18px; }
+.cart-items { flex: 1; overflow-y: auto; padding: 10px 24px; }
+.cart-item { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line-l); position: relative; }
+.cart-item-icon { width: 64px; height: 76px; background: linear-gradient(155deg,#fff,#ececea); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cart-item-icon svg { width: 60%; height: 60%; color: var(--ink); }
+.cart-item-info h4 { font-size: 14px; margin-bottom: 4px; }
+.cart-item-info p { font-size: 12px; color: #7a7a75; margin-bottom: 8px; }
+.cart-remove { position: absolute; top: 18px; right: 0; font-size: 12px; color: #9a9a95; }
+.cart-foot { padding: 20px 24px 26px; border-top: 1px solid var(--line-l); }
+.cart-total-row { display: flex; justify-content: space-between; font-family: 'Bodoni Moda', serif; font-size: 17px; margin-bottom: 16px; }
+
+/* ---------- Checkout ---------- */
+.checkout-page { max-width: 640px; margin: 0 auto; padding: 160px 32px 120px; text-align: center; }
+.checkout-page h1 { font-size: 36px; margin-bottom: 30px; }
+.checkout-list { text-align: left; border-top: 1px solid var(--line-d); margin-bottom: 20px; }
+.checkout-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line-d); font-size: 14px; }
+.checkout-total { display: flex; justify-content: space-between; font-family: 'Bodoni Moda', serif; font-size: 22px; margin-bottom: 20px; }
+.checkout-note { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 30px; }
+
+/* ---------- Search Overlay ---------- */
+.search-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.97); z-index: 900; opacity: 0; pointer-events: none; transition: opacity .3s ease; padding: 100px 24px; }
+.search-overlay-open { opacity: 1; pointer-events: auto; }
+.search-inner { max-width: 640px; margin: 0 auto; }
+.search-bar { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line-d); padding-bottom: 16px; }
+.search-bar svg { width: 20px; height: 20px; }
+.search-bar input { flex: 1; background: none; border: none; color: var(--white); font-size: 20px; font-family: 'Bodoni Moda', serif; }
+.search-bar input:focus { outline: none; }
+.search-bar button { font-size: 18px; }
+.search-results { margin-top: 24px; display: flex; flex-direction: column; }
+.search-result { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+.search-result:hover { color: rgba(255,255,255,0.6); }
+
+/* ---------- Toast ---------- */
+.toast { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); background: var(--white); color: var(--black); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 24px; z-index: 950; animation: toastIn .4s cubic-bezier(.16,.84,.44,1); }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, -10px);} to { opacity:1; transform: translate(-50%,0);} }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--black); border-top: 1px solid var(--line-d); padding: 80px 32px 30px; }
+.footer-top { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid var(--line-d); }
+.footer-brand img { height: 44px; margin-bottom: 18px; }
+.footer-brand p { color: rgba(255,255,255,0.55); font-size: 13px; max-width: 240px; }
+.footer-col h5 { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 18px; }
+.footer-col button, .footer-col a { display: block; font-size: 13.5px; margin-bottom: 12px; color: rgba(255,255,255,0.8); text-align: left; }
+.footer-col button:hover, .footer-col a:hover { color: var(--white); }
+.footer-social { display: flex; gap: 14px; margin-top: 6px; }
+.footer-social a { font-size: 11px; letter-spacing: 0.08em; }
+.footer-bottom { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; padding-top: 24px; font-size: 12px; color: rgba(255,255,255,0.45); flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .main-nav { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 44px; }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .site-header-inner { padding: 14px 18px; }
+  .brand img { height: 32px; }
+  .section { padding: 76px 20px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 14px; }
+  .pd-grid { grid-template-columns: 1fr; gap: 36px; }
+  .shop-page, .pd-page { padding: 120px 18px 70px; }
+  .checkout-page { padding: 130px 18px 90px; }
+  .cf-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 34px; }
+  .hero-logo { height: 84px; }
+  .contact-line { font-size: 17px; }
+  .pd-actions .btn { min-width: 130px; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px 10px; }
+  .pcard-desc { display: none; }
+  .hero h1 { font-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wasf-root * { animation: none !important; transition: none !important; }
+}
+`;
+
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
